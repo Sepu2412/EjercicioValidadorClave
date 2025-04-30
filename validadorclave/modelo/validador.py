@@ -52,5 +52,9 @@ class ReglaValidacionCalisto(ReglaValidacion):
 
 
 class Validador:
-    pass
+    def __init__(self, regla: ReglaValidacion):
+        self.regla = regla
+
+    def es_valida(self, clave: str) -> bool:
+        return self.regla.es_valida(clave)
 
