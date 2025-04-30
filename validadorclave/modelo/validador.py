@@ -24,7 +24,17 @@ class ReglaValidacion(ABC):
 
 
 class ReglaValidacionGanimedes(ReglaValidacion):
-    pass
+    def __init__(self):
+        super().__init__(8)
+
+    def contiene_caracter_especial(self, clave: str) -> bool:
+        especiales = "@_#$%"
+
+        for caracter in clave:
+            if caracter in especiales:
+                return True
+
+        return False
 
     def es_valida(self, clave: str) -> bool:
         pass
